@@ -11,6 +11,7 @@ public class StandardDeliveryStrategy implements DeliveryCostStrategy {
         int base = 10;
         int distanceCost = request.getDistanceLeagues() * 2;
         int weightCost = request.getWeightKg();
-        return base + distanceCost + weightCost;
+        int fragileSurcharge = request.isFragile() ? 5 : 0;
+        return base + distanceCost + weightCost + fragileSurcharge;
     }
 }
